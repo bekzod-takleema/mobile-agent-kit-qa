@@ -177,5 +177,13 @@ ctx="$(ll "$tmp" | jq -r '.hookSpecificOutput.additionalContext')"
 printf '%s' "$ctx" | grep -q 'Answer in Russian' && ! printf '%s' "$ctx" | grep -q 'Arabic (RTL)' \
   && { pass=$((pass + 1)); echo "PASS  lessons: outside a repo -> personal lessons only"; } || { fail=$((fail + 1)); echo "FAIL  lessons outside repo: $ctx"; }
 
+# skill and agent headers: an unquoted ": " inside a value breaks the YAML (GitHub shows "Error in user YAML")
+kit="$(cd "$(dirname "$0")/.." && pwd)"
+for f in "$kit"/skills/*/SKILL.md "$kit"/agents/*.md; do
+  [ -f "$f" ] || continue
+  bad="$(awk 'NR==1 && $0!="---" {exit} NR>1 && $0=="---" {exit} NR>1 && /^[a-z-]+: / {v=$0; sub(/^[a-z-]+: /, "", v); if (v !~ /^["\x27]/ && v ~ /: /) print}' "$f")"
+  [ -z "$bad" ] && { pass=$((pass + 1)); echo "PASS  header: ${f#$kit/}"; } || { fail=$((fail + 1)); echo "FAIL  header: ${f#$kit/} has an unquoted ': ' - use ' - ' or quote the value"; }
+done
+
 printf '\n%s passed, %s failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

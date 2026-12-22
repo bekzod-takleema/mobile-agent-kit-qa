@@ -1,6 +1,6 @@
 ---
 name: save-flows
-description: Saved Maestro tests (.maestro/*.yaml) that replay on iOS and Android without AI and for free. Saved automatically after each test run - every reproduced bug (bug-open) and the app's main paths (smoke: launch, onboarding, home, each tab, the main feature flows) not saved yet; checks that belong to one ticket only (its edge cases, translations, one screen's details) are not saved unless the QA engineer asks. Runs the saved suite first on every new build; a failing flow is checked with agent-device - the app changed on purpose (update the flow) or a bug (bug report). Use after a test run or bug hunt, on a new build, or when QA says "save this as an autotest" / "run the saved tests".
+description: Saved Maestro tests (.maestro/*.yaml) that replay on iOS and Android without AI and for free. Saved automatically after each test run - every reproduced bug (bug-open) and the app's main paths (smoke - launch, onboarding, home, each tab, the main feature flows) not saved yet; checks that belong to one ticket only (its edge cases, translations, one screen's details) are not saved unless the QA engineer asks. Runs the saved suite first on every new build; a failing flow is checked with agent-device - the app changed on purpose (update the flow) or a bug (bug report). Use after a test run or bug hunt, on a new build, or when QA says "save this as an autotest" / "run the saved tests".
 ---
 
 # Save flows
