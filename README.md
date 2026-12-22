@@ -44,7 +44,19 @@ Later, the team's CI can attach a simulator app and an APK to every build so the
 ## The agent learns from you
 When it gets something wrong, **tell it what and why**: "this is intended, not a bug", "test Arabic first", "our QA status is Ready for QA". It writes one line into its lessons and reads them at the start of every session, so the same mistake is unlikely to happen again. Lessons are yours: `.agent/LESSONS.md` for this app, `~/.claude/LESSONS.md` for how you work everywhere. Correct it every time; after a month the difference is large.
 
-## Where files appear
+## Where files live
+Installed once, for every app on this computer (global):
+```
+~/.claude/
+├── CLAUDE.md                how the agent works with you
+├── LESSONS.md               your lessons for every app (appears with the first one)
+├── settings.json            the hooks are switched on here
+├── skills/                  test-tickets, get-build, explore, bug-report, save-flows, setup-machine, lesson
+├── agents/qa.md             the tester that runs the plan
+├── hooks/                   load lessons, block secrets, keep the tester read-only
+└── templates/               QA report, lessons
+```
+Made while you work, in one folder per app (local):
 ```
 ~/QA/ameen/                  the folder you open Claude Code in
 ├── .agent/
@@ -54,7 +66,6 @@ When it gets something wrong, **tell it what and why**: "this is intended, not a
 │       ├── APP-123/         plan.md, report.md, bugs/, shots/, logs/
 │       └── EXP-<build>/     a bug hunt: explore.md, bugs/, shots/
 └── .maestro/                saved tests: found bugs and main paths
-~/qa-repos/<repo>            only if you build iOS yourself: app repos the agent reads
 ```
 
 ## Inside this repo
