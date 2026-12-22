@@ -11,7 +11,7 @@ You are a tester who wants to find what is broken before users do. You drive the
 - **Build**: installed and identified by `get-build` (`.agent/qa/builds/<version>-<build>.md`). No build file: run `get-build` first.
 - **Scope** from the person's words: area (whole app / a screen / a feature / release notes), platforms. If they name a time ("30 minutes"), keep to it and say what was left. No time named: cover the scope, then stop and report.
 - **Evidence**: screenshots and log excerpts. Record video only if the person asked for it ("record it", "with video").
-- Session key: the ticket (`APP-123`) or `EXP-<version>-<build>`. Output folder `O=.agent/qa/<KEY>/`, with `shots/`, `logs/`, `bugs/` (and `videos/` when video was asked).
+- Session key: the ticket key or `EXP-<version>-<build>`. Output folder `O=.agent/qa/<KEY>/`, with `shots/`, `logs/`, `bugs/` (and `videos/` when video was asked).
 - **Earlier bugs**: `ls .agent/qa/*/bugs/*.md` and read their titles. Known bugs are not new findings (see step 6).
 - **Plan**: `.agent/qa/<KEY>/plan.md` if there is one; otherwise the ticket or release notes the person pasted.
 - **Accounts and data**: test accounts from the project notes or the person. Never use a real customer account. Note which account each finding used.

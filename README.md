@@ -17,11 +17,11 @@ Your own words, any language. For example:
 | You say | The agent |
 |---|---|
 | "What do I have to test?" | lists your Linear tickets in Ready for QA, asks which ones, writes a test plan per ticket for you to approve, tests on both platforms, drafts the comments and statuses |
-| "Test APP-123" | the same for one ticket |
+| "Test <ticket>" | the same for one ticket |
 | "Install build 3.261217.1" / "install this APK" | puts that build on the simulator and emulator and proves the version |
 | "Look for bugs in the donations screen" | a bug hunt in that area: main flows, edge cases, dark mode, largest text, Arabic, offline, accessibility |
 | "Write up this bug" + your notes or screenshots | one clean bug report, checked for duplicates |
-| "Verify the fix for APP-150" | shows the bug on the old build, then the same steps 3 times on the new one, and a verdict |
+| "Verify the fix for <bug ticket>" | shows the bug on the old build, then the same steps 3 times on the new one, and a verdict |
 | "Post it" / "yes, post" | posts exactly the drafts you approved |
 | "Record a video of it" | adds a video (by default the evidence is screenshots and logs) |
 | (automatic) | after each run, found bugs and the app's main paths are saved as Maestro tests; on each new build they run first, free and in minutes. A failing test is checked: the app changed on purpose (the test is updated) or a bug |
@@ -63,7 +63,7 @@ Made while you work, in one folder per app (local):
 │   ├── LESSONS.md           your lessons for this app
 │   └── qa/
 │       ├── builds/          what was installed (version, source, checksum)
-│       ├── APP-123/         plan.md, report.md, bugs/, shots/, logs/
+│       ├── <ticket>/        plan.md, report.md, bugs/, shots/, logs/
 │       └── EXP-<build>/     a bug hunt: explore.md, bugs/, shots/
 └── .maestro/                saved tests: found bugs and main paths
 ```

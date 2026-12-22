@@ -47,7 +47,7 @@ Each skill is a folder with a `SKILL.md`. Only its `name` and `description` sit 
 
 | Skill | You say |
 |---|---|
-| `test-tickets` | "what do I have to test?", "test APP-123" |
+| `test-tickets` | "what do I have to test?", "test <ticket>" |
 | `get-build` | "install build 3.261217.1", "install this APK" |
 | `explore` | "look for bugs in the donations screen" |
 | `bug-report` | "write up this bug" |
@@ -59,7 +59,7 @@ Each skill is a folder with a `SKILL.md`. Only its `name` and `description` sit 
 An agent is a second model session with its own instructions (`~/.claude/agents/qa.md`), its own tool list and its own model. The main session sends it a brief; it works in a fresh context and returns only a summary.
 
 ```
-main session ──"run QA on APP-123, plan + build file"──▶ qa agent (fresh context, read-only)
+main session ──"run QA on <ticket>, plan + build file"──▶ qa agent (fresh context, read-only)
              ◀──"FAIL: T4 on Android, shots/T4-android.png"──
 ```
 
