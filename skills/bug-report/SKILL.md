@@ -35,7 +35,7 @@ One bug per report. If the notes contain several, write several and list them.
 Title: [iOS | Android | Both] <Screen>: <what goes wrong> when <trigger>
   e.g. [Android] Saved list: removed item stays visible after unsaving it on the detail screen
 
-Ticket / plan row: <IOS-480 T2> | not covered by the ticket
+Ticket / plan row: <APP-123 T2> | not covered by the ticket
 Environment: app <version (build)>, <build type: simulator build of the release / APK / internal testing>, <OS + version>, <device or simulator / emulator>, server <env>, account <role, name>, language <…>, text size <default / large>
 Preconditions: <signed in as …, 3 items saved, offline, …>
 Steps:

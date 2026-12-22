@@ -110,7 +110,7 @@ qaw() { # name, expected, path (Write from a QA folder that is not a git repo; t
   local out; out="$(jq -cn --arg p "$3" --arg d "$qaf" '{hook_event_name:"PreToolUse", session_id:"q2", cwd:$d, tool_name:"Write", tool_input:{file_path:$p}}' | "$HOOKS/qa-read-only.sh" 2>&1)"
   check "qa-read-only: $1" "$2" $? "$out"
 }
-qaw "QA folder: report allowed"          0 "$qaf/.agent/qa/IOS-480/report.md"
+qaw "QA folder: report allowed"          0 "$qaf/.agent/qa/APP-123/report.md"
 qaw "QA folder: file outside qa blocked" 2 "$qaf/notes.md"
 
 # Without jq: a PATH that has the usual tools but no jq

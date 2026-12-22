@@ -1,6 +1,6 @@
 ---
 name: test-tickets
-description: For QA engineers - test the tickets waiting for QA in the tracker (Linear first; any tracker with an MCP; or pasted ticket text). Checks the tracker connection and explains how to connect it, lists the tickets ready for QA, asks which to test, turns each ticket into a test plan (acceptance criteria, edge cases, states, variants, nearby features) and asks the QA engineer to approve or change it, gets the build that contains them, runs the plan on the iOS simulator and Android emulator with the qa agent, writes bug reports, and drafts the tracker comment and status change - posted only when the QA engineer says so. Use when QA says "what do I have to test?", "test my tickets", "test the Ready for QA tickets", "test IOS-480".
+description: For QA engineers - test the tickets waiting for QA in the tracker (Linear first; any tracker with an MCP; or pasted ticket text). Checks the tracker connection and explains how to connect it, lists the tickets ready for QA, asks which to test, turns each ticket into a test plan (acceptance criteria, edge cases, states, variants, nearby features) and asks the QA engineer to approve or change it, gets the build that contains them, runs the plan on the iOS simulator and Android emulator with the qa agent, writes bug reports, and drafts the tracker comment and status change - posted only when the QA engineer says so. Use when QA says "what do I have to test?", "test my tickets", "test the Ready for QA tickets", "test APP-123".
 ---
 
 # Test tickets
@@ -29,7 +29,7 @@ Look for the tracker's tools in this session (Linear: tools whose names start wi
    |---|---|---|---|---|---|---|
 
    "In build" from the ticket's comments or labels (a build or version mentioned), else "not said".
-3. **Ask once:** "Which ones? All / numbers / something else?" Wait for the answer. The person may pick a few, change the order, or name a ticket outside the list. If they named keys in the request ("test IOS-480"), skip the list and confirm those.
+3. **Ask once:** "Which ones? All / numbers / something else?" Wait for the answer. The person may pick a few, change the order, or name a ticket outside the list. If they named keys in the request ("test APP-123"), skip the list and confirm those.
 
 ## 3. A test plan per ticket
 Read each chosen ticket completely: description, acceptance criteria, edge cases, translations, attachments and screenshots, comments (later comments can change what is expected), linked and parent tickets, the design link if any. A bug ticket: steps to reproduce, expected, actual, environment.
@@ -71,7 +71,7 @@ The tickets in one QA status usually share one build. Use `get-build` with the v
 If `.maestro/` has saved tests, run them on this build before the tickets (`save-flows`, "Run the saved tests"). A few minutes, no AI cost; failures are checked as that skill says.
 
 ## 6. Run
-For each ticket, in the agreed order, hand the `qa` agent the brief "run QA on <KEY>" with the plan path, the build file, and anything the person asked for (a time limit, video, saved tests). It runs every row on both platforms with screenshots and logs, and writes `.agent/qa/<KEY>/report.md` and `bugs/*.md`. Several tickets: run them one after another on the same installed build. Between tickets give a one-line progress note ("IOS-480: 9/9 pass. Starting IOS-481.").
+For each ticket, in the agreed order, hand the `qa` agent the brief "run QA on <KEY>" with the plan path, the build file, and anything the person asked for (a time limit, video, saved tests). It runs every row on both platforms with screenshots and logs, and writes `.agent/qa/<KEY>/report.md` and `bugs/*.md`. Several tickets: run them one after another on the same installed build. Between tickets give a one-line progress note ("APP-123: 9/9 pass. Starting APP-151.").
 
 After the last ticket: `save-flows` saves each reproduced bug and each main path walked that has no saved test yet; one line says what was saved.
 
@@ -80,8 +80,8 @@ One table at the end:
 
 | Ticket | Result | Rows | Bugs | Proposed status |
 |---|---|---|---|---|
-| IOS-480 | PASS | 9/9 | 0 | <the team's next status after QA> |
-| IOS-481 | FAIL | 6/8 | 2 (BUG-1 major, BUG-2 minor) | <the team's status for a failed ticket> |
+| APP-123 | PASS | 9/9 | 0 | <the team's next status after QA> |
+| APP-151 | FAIL | 6/8 | 2 (BUG-1 major, BUG-2 minor) | <the team's status for a failed ticket> |
 
 For each ticket a **draft comment** for the tracker, in English, ready to post: build tested, platforms, result, the failing rows with steps and expected vs actual, evidence file names, what was not testable and why. Bugs found: a draft new ticket each from `bug-report` (or a draft comment, if the team reopens the same ticket).
 
