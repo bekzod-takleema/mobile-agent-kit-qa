@@ -1,6 +1,6 @@
 ---
 name: setup-machine
-description: Prepare a QA engineer's computer for mobile testing - detect Mac / Windows / Linux, check and install what is missing (Xcode tools, an iOS simulator runtime and test simulators, Java 17, Android SDK, emulator, a Google Play system image and a test emulator, Node 22, the agent-device driver, gh, jq; Maestro for saved tests), connect the tracker, then prove it works with a headless smoke check and print a status table. Safe to run again; skips what is already there. Use when someone says "prepare my machine", "set up my Mac for QA", "install the tools", on day one, or when another skill finds a tool missing.
+description: Prepare a QA engineer's computer for mobile testing - detect Mac / Windows / Linux, check and install what is missing (Xcode tools, an iOS simulator runtime and test simulators, Java 17, Android SDK, emulator, a Google Play system image and a test emulator, Node 22, the agent-device driver, jq; Maestro for saved tests), connect the tracker, then prove it works with a headless smoke check and print a status table. Safe to run again; skips what is already there. Use when someone says "prepare my machine", "set up my Mac for QA", "install the tools", on day one, or when another skill finds a tool missing.
 ---
 
 # Set up the machine
@@ -11,7 +11,7 @@ Goal: after this, the agent can boot a simulator and an emulator headless, insta
 - **Check first, install only what is missing.** Start and end with `bash <this skill>/scripts/check.sh`. It only reads.
 - **Headless.** Never `open`, never `open -a Simulator`, never an emulator without `-no-window`.
 - **Ask once** before the first install: list what will be installed and roughly how long (Xcode runtime and system images take the longest). Then run everything without more questions.
-- Commands that need a password (`sudo`, the Homebrew installer, `gh auth login`) are interactive: ask the person to run them in this session with `! <command>`, then continue.
+- Commands that need a password (`sudo`, the Homebrew installer) are interactive: ask the person to run them in this session with `! <command>`, then continue.
 - Do not uninstall, upgrade or reconfigure tools that already work. Do not touch the person's own simulators or AVDs.
 - Free tools only.
 
@@ -29,8 +29,8 @@ Run `check.sh`. It prints the platform (`mac`, `linux`, `wsl`, `windows`), the C
 | Tool | Check | Install |
 |---|---|---|
 | Homebrew | `brew -v` | ask the person: `! /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"` |
-| jq, gh | `jq --version`, `gh --version` | `brew install jq gh` |
-| gh login | `gh auth status` | ask the person: `! gh auth login` (GitHub.com, HTTPS, browser). Needed to read the app's repo (to build the iOS simulator app) and download builds. |
+| jq | `jq --version` | `brew install jq` (macOS 15 and later already have it) |
+| GitHub (optional) | `gh auth status` | only if this person builds iOS from the app's repo themselves (`get-build` path B): `brew install gh`, then ask them to run `! gh auth login`. Builds that come as a zip or an APK need no GitHub. |
 | Xcode | `xcode-select -p` shows `Xcode.app` | **the one manual step**: the person installs Xcode from the App Store. Then: `! sudo xcodebuild -license accept`, `xcodebuild -runFirstLaunch` |
 | iOS runtime | `xcrun simctl list runtimes` has an iOS line | `xcodebuild -downloadPlatform iOS` |
 | Test simulators | `xcrun simctl list devices \| grep qa-` | `xcrun simctl create qa-iphone "<newest iPhone Pro in simctl list devicetypes>" <runtime id>` and `qa-iphone-small` from the smallest iPhone type (e.g. iPhone 17e / SE) |
@@ -49,11 +49,11 @@ Why the Google Play image: Play internal-testing builds install through the Play
 The `qa-` simulators and AVD stay on the machine: they are the person's standing test devices. Anything made only for a check is named `cc-qa-<purpose>` and deleted after.
 
 ## 3. Linux
-Same Android rows with `apt`/`dnf`: `sudo apt install -y jq openjdk-17-jdk unzip`, `gh` from its apt repo, cmdline-tools zip from developer.android.com into `$HOME/Android/Sdk/cmdline-tools/latest`, `x86_64` image, KVM group (`sudo usermod -aG kvm $USER`). Node, agent-device and Maestro as on Mac.
+Same Android rows with `apt`/`dnf`: `sudo apt install -y jq openjdk-17-jdk unzip`, cmdline-tools zip from developer.android.com into `$HOME/Android/Sdk/cmdline-tools/latest`, `x86_64` image, KVM group (`sudo usermod -aG kvm $USER`). Node, agent-device and Maestro as on Mac.
 
 ## 4. Windows
 Android only; iOS testing needs a Mac.
-- Tools (PowerShell, as the person): `winget install jqlang.jq GitHub.cli Microsoft.OpenJDK.17 OpenJS.NodeJS.LTS`, then Android Studio or the cmdline-tools zip, the `x86_64` Google Play image, AVD `qa-pixel`, `emulator -avd qa-pixel -no-window`.
+- Tools (PowerShell, as the person): `winget install jqlang.jq Microsoft.OpenJDK.17 OpenJS.NodeJS.LTS`, then Android Studio or the cmdline-tools zip, the `x86_64` Google Play image, AVD `qa-pixel`, `emulator -avd qa-pixel -no-window`.
 - **Driver on Windows: mobile-mcp**, not agent-device. mobile-mcp documents Android emulators on Windows; agent-device does not list Windows as supported. Add it once: `claude mcp add --scope user mobile-mcp -- npx -y @mobilenext/mobile-mcp@latest`, restart the agent. Its tools do the same steps: list the elements on screen, tap, type, swipe, screenshot, install and launch the app. Every skill's `agent-device` step maps to the matching mobile-mcp tool.
 - **Video on Windows (only when asked):** mobile-mcp stops a recording by killing the recorder, and on Windows that kill comes before the file is saved (mobile-mcp issue #538; fix proposed in PR #617, not released yet). Use Android's own recorder with a time limit, so it stops by itself and nothing is killed: `adb shell screenrecord --time-limit <seconds, max 180> /sdcard/<name>.mp4`, then `adb pull /sdcard/<name>.mp4 .agent/qa/<KEY>/videos/` and `adb shell rm /sdcard/<name>.mp4`. Longer than 3 minutes: several clips in a row.
 - Maestro runs natively on Windows: Java 17 and the zip from the Maestro docs; flow names without `: > ? |`.
@@ -97,7 +97,7 @@ Run `check.sh` again and show a short table:
 | Android emulator | ready: qa-pixel (API 36, Google Play) |
 | Driver | agent-device 0.22.x, smoke check passed on iOS and Android |
 | Saved tests | Maestro 2.x |
-| GitHub | logged in as <login> |
+| GitHub | not needed (builds come as a zip or an APK), or "logged in as <login>" if they build iOS from the repo |
 | Tracker | Linear connected as <name>, or "not connected": the steps in section 6 |
 | Not done | <what and why, e.g. "Xcode not installed yet: install from the App Store, then say 'continue'"> |
 

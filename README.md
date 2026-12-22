@@ -9,7 +9,7 @@ A QA assistant for a native iOS and Android app (Ameen), built on Claude Code. I
 2. **Install the kit:** clone this repo, open Claude Code in its folder and say **"install this"**. It copies the kit into `~/.claude` (with backups) and checks it. Restart Claude Code.
 3. **Connect Linear:** in a terminal `claude mcp add --transport http --scope user linear https://mcp.linear.app/mcp`, restart Claude Code, type `/mcp` → `linear` → Authenticate. If Linear is already connected in your claude.ai account, `/mcp` shows it and you can skip this. The agent walks you through it if it is missing.
 4. **Make a folder per app** and always open Claude Code there, e.g. `mkdir -p ~/QA/ameen && cd ~/QA/ameen && claude`.
-5. Say **"prepare my machine"**. It installs and checks the simulator runtime, Java, Android SDK, emulator and the driver that taps through the app (`agent-device`), creates the `qa-iphone`, `qa-iphone-small` and `qa-pixel` test devices and proves they work. You only type your password and log into GitHub when asked.
+5. Say **"prepare my machine"**. It installs and checks the simulator runtime, Java, Android SDK, emulator and the driver that taps through the app (`agent-device`), creates the `qa-iphone`, `qa-iphone-small` and `qa-pixel` test devices and proves they work. You only type your password when asked.
 
 ## What to say
 Your own words, any language. For example:
@@ -62,7 +62,7 @@ When it gets something wrong, **tell it what and why**: "this is intended, not a
 CLAUDE.md             how the agent works with you
 skills/               test-tickets, get-build, explore, bug-report, save-flows, setup-machine, lesson
 agents/qa.md          the tester that runs a plan; it cannot change code, git, the tracker or your screen
-hooks/                lessons at start, catch corrections, block secrets and wipes, keep the tester read-only
+hooks/                lessons at start, block secrets and wipes, keep the tester read-only
 templates/            qa-report.md, LESSONS.md
 tests/test-hooks.sh   checks every hook
 INSTALL.md            what Claude does when you say "install this"

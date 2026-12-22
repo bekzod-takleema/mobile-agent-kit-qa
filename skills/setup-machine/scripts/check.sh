@@ -27,7 +27,7 @@ else row node missing "agent-device needs >= 22.12"; fi
 if have agent-device; then row agent-device ok "$(agent-device --version 2>/dev/null)"; else row agent-device missing "npm install -g agent-device"; fi
 if have gh; then
   if gh auth status >/dev/null 2>&1; then row gh ok "logged in as $(gh api user -q .login 2>/dev/null)"; else row gh not-auth "run: gh auth login"; fi
-else row gh missing ""; fi
+else row gh missing "optional: only to build iOS from the app repo"; fi
 mae="$(command -v maestro || ls "$HOME/.maestro/bin/maestro" 2>/dev/null)"
 [ -n "$mae" ] && row maestro ok "$("$mae" --version 2>/dev/null | tail -1)" || row maestro missing "curl -fsSL https://get.maestro.mobile.dev | bash"
 
