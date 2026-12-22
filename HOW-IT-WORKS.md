@@ -32,7 +32,7 @@ Everything else lives in `.agent/qa/`: plans, reports, bugs, screenshots, build 
 
 ## Lessons: how the agent gets better
 ```
-you correct it ──▶ catch-corrections.sh notices ("no", "not a bug", "I told you", "не так", "غلط")
+you correct it ──▶ catch-corrections.sh notices ("no", "not a bug", "I told you", in English, Russian or Arabic)
                    └─▶ the model fixes the work, then the `lesson` skill writes one line:
                        "- Test Arabic (RTL) first on every changed screen. Check: the first screenshots are the Arabic ones. — tested English only, 2026-12-22"
 next session   ──▶ load-lessons.sh puts every line in front of the model before your first message

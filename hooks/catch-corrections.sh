@@ -1,6 +1,6 @@
 #!/bin/bash
 # UserPromptSubmit: when the person's message looks like a correction ("no, that's wrong",
-# "I told you", "this is not a bug", "не так", "غلط"), remind the model to turn it into a lesson once it has
+# "I told you", "this is not a bug" in English, Russian or Arabic), remind the model to turn it into a lesson once it has
 # acted on it (the `lesson` skill). The model decides whether it really is one.
 # Never blocks; fails open.
 set -u

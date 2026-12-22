@@ -1,6 +1,6 @@
 ---
 name: lesson
-description: Turn a QA engineer's correction into a lesson the agent follows from then on - one line in .agent/LESSONS.md (this app) or ~/.claude/LESSONS.md (this person, every app), loaded automatically at the start of every session. Use when the person corrects you ("no, that's wrong", "this is intended, not a bug", "I told you", "не так", "это не баг", "غلط"), says "remember this", "always / never do X", "from now on", and when someone asks to see, change or delete their lessons.
+description: Turn a QA engineer's correction into a lesson the agent follows from then on - one line in .agent/LESSONS.md (this app) or ~/.claude/LESSONS.md (this person, every app), loaded automatically at the start of every session. Use when the person corrects you ("no, that's wrong", "this is intended, not a bug", "I told you"), in any language, says "remember this", "always / never do X", "from now on", and when someone asks to see, change or delete their lessons.
 ---
 
 # Lesson
@@ -42,7 +42,7 @@ Search the file first (`grep -in '<keyword>'`). The same mistake again means the
 Two lines that say the same thing: merge them. Keep each file under about 60 lines.
 
 ## 5. Tell the person
-One short line in their language, e.g. "Записал урок: сначала проверяю арабский." Then carry on with the task.
+One short line in their language, e.g. "Lesson recorded: test Arabic first." Then carry on with the task.
 
 ## Show, change, delete
 "Show my lessons": print both files. "Forget the lesson about X": delete that line and confirm. "That lesson is wrong": fix it the way the person explains.
