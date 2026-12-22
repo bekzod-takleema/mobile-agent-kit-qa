@@ -177,17 +177,5 @@ ctx="$(ll "$tmp" | jq -r '.hookSpecificOutput.additionalContext')"
 printf '%s' "$ctx" | grep -q 'Answer in Russian' && ! printf '%s' "$ctx" | grep -q 'Arabic (RTL)' \
   && { pass=$((pass + 1)); echo "PASS  lessons: outside a repo -> personal lessons only"; } || { fail=$((fail + 1)); echo "FAIL  lessons outside repo: $ctx"; }
 
-# catch-corrections.sh: corrections in English, Russian and Arabic get the lesson reminder; plain requests do not
-cc() { jq -cn --arg p "$2" '{hook_event_name:"UserPromptSubmit", session_id:"c1", prompt:$p}' | "$HOOKS/catch-corrections.sh" | jq -r '.hookSpecificOutput.additionalContext // empty' 2>/dev/null | grep -q 'lesson'; local got=$?
-  if [ "$got" = "$1" ]; then pass=$((pass + 1)); echo "PASS  corrections: $3"; else fail=$((fail + 1)); echo "FAIL  corrections: $3"; fi; }
-cc 0 "No, that's wrong, you tested the wrong build again" "English correction"
-cc 0 "Не так, я же говорил использовать наш компонент" "Russian correction"
-cc 0 "غلط، قلت لك لا تستخدم هذا" "Arabic correction"
-cc 0 "From now on always test Arabic first" "standing instruction"
-cc 0 "This is intended, not a bug" "QA: not a bug"
-cc 0 "Это не баг, так задумано" "QA: not a bug (Russian)"
-cc 1 "Test IOS-480 please" "plain request -> nothing"
-cc 1 "Install build 3.261217.1 on both platforms" "QA request -> nothing"
-
 printf '\n%s passed, %s failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]

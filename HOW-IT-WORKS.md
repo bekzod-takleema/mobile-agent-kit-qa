@@ -32,7 +32,7 @@ Everything else lives in `.agent/qa/`: plans, reports, bugs, screenshots, build 
 
 ## Lessons: how the agent gets better
 ```
-you correct it ──▶ catch-corrections.sh notices ("no", "not a bug", "I told you", in English, Russian or Arabic)
+you correct it ──▶ the agent notices it (rule in CLAUDE.md, the lesson skill)
                    └─▶ the model fixes the work, then the `lesson` skill writes one line:
                        "- Test Arabic (RTL) first on every changed screen. Check: the first screenshots are the Arabic ones. — tested English only, 2026-12-22"
 next session   ──▶ load-lessons.sh puts every line in front of the model before your first message
@@ -71,7 +71,6 @@ A hook is a command Claude Code runs when an event happens, whatever the model d
 | Event | When | This kit |
 |---|---|---|
 | `SessionStart` | a session starts, resumes, or is cleared/compacted | `load-lessons.sh`: show your lessons |
-| `UserPromptSubmit` | you send a message | `catch-corrections.sh`: your message looks like a correction, so remind the model to record a lesson |
 | `PreToolUse` (Bash) | before a shell command runs | `block-secrets-and-wipes.sh`: stop `rm -rf` of the home folder or disk, and secret files or values going into git |
 | `PreToolUse` (qa agent only) | before the qa agent writes or runs anything | `qa-read-only.sh`: see below |
 
@@ -79,7 +78,7 @@ A hook is a command Claude Code runs when an event happens, whatever the model d
 The `qa` agent registers `qa-read-only.sh` in its own frontmatter, for `Write|Edit|MultiEdit|NotebookEdit|Bash`. It allows installing, running and driving the app and reading anything, and blocks: writes outside `.agent/qa/` (and temp folders), git commands that change a repository, GitHub writes, in-place editors and formatters, and commands that open windows on your screen. That makes the tester read-only in fact, not only in its instructions. It raises the bar rather than being a sandbox, which is why the agent's instructions say the same thing.
 
 ### What a hook receives and returns
-JSON on stdin: `session_id`, `cwd`, `hook_event_name`, plus `tool_name` and `tool_input` (PreToolUse), `prompt` (UserPromptSubmit), `source` (SessionStart).
+JSON on stdin: `session_id`, `cwd`, `hook_event_name`, plus `tool_name` and `tool_input` (PreToolUse), `source` (SessionStart).
 ```
 exit 0                       → allow / carry on. stdout JSON may add text for the model:
                                {"hookSpecificOutput": {"hookEventName": "SessionStart",

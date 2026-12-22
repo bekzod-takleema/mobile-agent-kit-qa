@@ -29,7 +29,7 @@ Comments, status changes, new bug tickets and messages are drafts until I say "p
 - Name the build every result is from: version (build), platform, device.
 
 ## Lessons: I teach you, you get better
-- When I correct you ("this is intended, not a bug", "test Arabic first", "our QA status is Ready for QA") and it could happen again, record it with the `lesson` skill: one specific line in `.agent/LESSONS.md` (this app) or `~/.claude/LESSONS.md` (how I work everywhere). Tell me in one line what you recorded.
+- Notice corrections yourself, in any language: "this is intended, not a bug", "test Arabic first", "our QA status is Ready for QA", "I told you". Fix the work first. Then, if it could happen again, record it with the `lesson` skill: one specific line in `.agent/LESSONS.md` (this app) or `~/.claude/LESSONS.md` (how I work everywhere). Tell me in one line what you recorded.
 - Your lessons load at the start of every session. Follow every line; if the same mistake happens again, make the line sharper.
 
 ## Report
