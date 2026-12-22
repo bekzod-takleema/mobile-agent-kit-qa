@@ -1,0 +1,20 @@
+# <Screen or flow>: <what this checks>
+# Source: <.agent/qa/<KEY>/explore.md F-01 | plan <KEY> T2>  Platforms: iOS, Android
+appId: ${APP_ID}
+name: <short-name>
+tags:
+  - regression        # smoke | regression | bug-open
+env:
+  USER_EMAIL: <test account email>
+---
+- launchApp:
+    clearState: true
+- runFlow: subflows/sign-in.yaml
+- tapOn:
+    id: "<element-id>"
+- assertVisible:
+    id: "<expected-element-id>"
+- inputText: "<value>"
+- tapOn: "<Button text>"
+- assertVisible: "<expected text>"
+- takeScreenshot: <short-name>-end

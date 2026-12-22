@@ -1,0 +1,5 @@
+# Maestro suite config: .maestro/config.yaml
+# Green run: maestro test --exclude-tags bug-open .maestro/
+# Open bugs: maestro test --include-tags bug-open .maestro/
+flows:
+  - "*.yaml"
